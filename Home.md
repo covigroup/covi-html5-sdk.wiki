@@ -1,7 +1,41 @@
 # Covi HTML5 SDK 개발 가이드
 
-- VAST 3.0을 지원하지 않는 HTML5 미디어 플레이어와 연동하기 위한 라이브러리입니다.
-- Mobile Web (Android) 지원합니다.
+- 매체사 UI/UX에 맞는 <strong>컨텐츠를 지원</strong>하기 위해 <strong>Covi Native Item API</strong>를 제공합니다.
+- VAST 3.0을 지원하지 않는 HTML5 미디어 플레이어를 대상으로 지원합니다.
+- Mobile Web(Android)을 지원합니다.
+- 해당 SDK에는 레이아웃과 관련된 정보나 API는 제공하지 않습니다.
+
+
+
+----
+
+
+
+## Covi Native Item 설명
+
+#### 1. 전체 구성 예시
+
+- 예시는 Full Version의 Native Item 입니다.
+- <font color="red">각 매체사의 UI/UX에 따라 Native Item 일부 사용 및 위치 등 구성요소가 다르게 표현될 수 있습니다.</font>
+- Native Item 관련 API는 컨텐츠에 대한 값만 제공합니다.
+
+![native_item](https://user-images.githubusercontent.com/48506450/55204790-a786db00-5213-11e9-8644-c6ed7ed7817c.png)
+
+
+
+#### 2. 네이티브 아이템 설명
+
+| 이름           | 타입   | 설명                                                         |
+| -------------- | ------ | ------------------------------------------------------------ |
+| logo           | String | 광고주(브랜드) 및 IP사업자 등의 로고 URL                     |
+| name           | String | 광고주 및 IP사업자 등의 명칭                                 |
+| title          | String | 콘텐츠 제목                                                  |
+| ad_channel     | String | 네이티브 광고 상품 지면에 포스팅 되었음을 표기하는 요소. 사용 여부 (Y, N) |
+| ad_identity    | String | logo와 name이 광고임을 표기하는 요소. 사용 여부 (Y, N)       |
+| body_copy      | String | 콘텐츠에 대한 포스팅 내용                                    |
+| thumbnail      | String | 동영상 재생 전 포스터                                        |
+| sub_copy       | String | 콘텐츠 제목의 부제 또는 포스팅 내용외 추가 코멘트            |
+| landing_button | String | 랜딩 요소 사용 여부 (Y, N)                                   |
 
 
 
@@ -35,7 +69,7 @@ http://covi-plat-file.beta.covi.co.kr/sdk/html/sample.html
 
 #### 1. script 추가
 
-\<head>…\</head> 안에 코드를 삽입합니다.
+- \<head>…\</head> 안에 스크립트를 추가합니다.
 
 ```html
 <head>
@@ -111,7 +145,27 @@ catch (e) {
 
 
 
-#### 5. SDK 해제
+#### 5. Native Item 적용
+
+- VAST 로딩이 완료되었을 때 getNativeItems API를 호출해서 사용합니다.
+
+```javascript
+var eventHandler = function(event) {
+    switch (event) {
+        case 'SDK_VAST_LOADED':
+            var nativeItems = covisdk.getNativeItems();
+
+            for (var key in nativeItems) {
+                console.log(key + ' : ' + nativeItems[key]);
+            }
+            break;
+    }
+}
+```
+
+
+
+#### 6. SDK 해제
 
 ```javascript
 // SDK 사용완료 후에는 아래 함수를 호출해야 합니다.
@@ -126,17 +180,21 @@ covisdk.release();
 
 ## API
 
+#### <font color="blue">run</font>
+
 ```javascript
 function run() {
     return;
 }
 ```
 
-- 설명 : <b>SDK를 실행하기 위한 최초 진입점</b>
+- 설명 : <strong>SDK를 실행하기 위한 최초 진입점</strong>
 - 인자 : 없음
 - 반환값 : 없음
 
 
+
+#### <font color="blue">release</font>
 
 ```javascript
 function release() {
@@ -144,11 +202,13 @@ function release() {
 }
 ```
 
-- 설명 : <b>비디오 요소에 할당된 이벤트들 제거</b>
+- 설명 : <strong>비디오 요소에 할당된 이벤트들 제거</strong>
 - 인자 : 없음
 - 반환값 : 없음
 
 
+
+#### <font color="blue">getNativeItems</font>
 
 ```javascript
 function getNativeItems() {
@@ -166,7 +226,7 @@ function getNativeItems() {
 }
 ```
 
-- 설명 : <b>컨텐츠에 정의된 네이티브 아이템 요소 가져오기</b>
+- 설명 : <strong>컨텐츠에 정의된 네이티브 아이템 요소 가져오기</strong>
 - 인자 : 없음
 - 반환값 :
 
@@ -189,6 +249,8 @@ function getNativeItems() {
 | landing_button | String | 랜딩 요소 사용 여부 (Y, N)                                   |
 
 
+
+#### <font color="blue">onClickLandingButton</font>
 
 ```javascript
 function onClickLandingButton(callback, videoPause) {
