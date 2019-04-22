@@ -16,7 +16,8 @@
 #### 1. 전체 구성 예시
 
 - 예시는 Full Version의 Native Item 입니다.
-- <font color="red">각 매체사의 UI/UX에 따라 Native Item 일부 사용 및 위치 등 구성요소가 다르게 표현될 수 있습니다.</font>
+- <strong><font color="red">각 매체사의 UI/UX에 따라 Native Item의  위치 등 구성요소가 다르게 표현될 수 있습니다.</font></strong>
+- <strong><font color="red">매체사 UI에 따라 Native Item의 일부만 사용할 수 있습니다.</font></strong>
 - Native Item 관련 API는 컨텐츠에 대한 값만 제공합니다.
 
 ![native_item](https://user-images.githubusercontent.com/48506450/55204790-a786db00-5213-11e9-8644-c6ed7ed7817c.png)
@@ -86,18 +87,31 @@ var opts = {
     'type': 'dev',
     'pcode': '매체사 코드',
     'category' : '카테고리 코드',
-    'videoElementId': 'player',
+    'videoElementId': 'playerId',
+    'videoElementClass': 'playerClass,0',
     'videoPlayType': 'autoplay'
 };
 ```
 
-| 이름           | 타입   | 설명                                                         |
-| -------------- | ------ | ------------------------------------------------------------ |
-| type           | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. |
-| pcode          | String | 매체사 코드 값을 지정합니다.<br>매체사 코드 값은 담당자에게 문의하세요. |
-| category       | String | 매체사의 카테고리 코드 값을 지정합니다.                      |
-| videoElementId | String | video 요소의 id값을 지정합니다.<br>\<video id="<font color="blue">player</font>" …>\</video> |
-| videoPlayType  | String | video 플레이 타입을 지정합니다.<br><font color="blue">autoplay</font> - 자동플레이<br><font color="blue">manualplay</font> - 수동플레이 |
+```
+Video 엘리먼트 지정시 id 또는 class로 지정가능합니다.
+
+Video 엘리먼트 검사 순서는
+1. videoElementId로 지정한 id 값이 있는지
+   (<video id="" ...></video>)
+2. videoElementClass로 지정한 class name 값이 있는지
+   (<video class="" ...></video)
+3. 일치하는 Video 엘리먼트가 없을 경우 오류 발생 (E005)
+```
+
+| 이름              | 타입   | 설명                                                         |
+| ----------------- | ------ | ------------------------------------------------------------ |
+| type              | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. |
+| pcode             | String | 매체사 코드 값을 지정합니다.<br><strong>** 매체사 코드 값은 담당자에게 문의하세요. **</strong> |
+| category          | String | 매체사의 카테고리 코드 값을 지정합니다.                      |
+| videoElementId    | String | video 요소의 id값을 지정합니다.<br>\<video id="<font color="blue">playerId</font>" …>\</video> |
+| videoElementClass | String | video 요소의 className, index값을 지정합니다<br>\<video class="<font color="blue">playerClass</font>" ...>\</video><br><br>1. 인덱스 지정<br>    'videoElementClass': 'playerClass,0'<br>2. 인덱스 생략<br>    'videoElementClass': 'playerClass'<br>    인덱스 생략시 첫번째 요소가 선택됩니다. |
+| videoPlayType     | String | video 플레이 타입을 지정합니다.<br><font color="blue">autoplay</font> - 자동플레이<br><font color="blue">manualplay</font> - 수동플레이 |
 
 
 
@@ -132,15 +146,15 @@ var eventHandler = function(event) {
 #### 4. SDK 실행
 
 ```javascript
-var covisdk = new CoviSdk(opts, eventHandler);
+// SDK 실행시 발생하는 오류 처리부분입니다.
+document.addEventListener('CoviSdkException', function (e) {
+    var obj = e.detail;
+    console.log(obj.code + ': "' + obj.message + '"');
+}, false);
 
-try {
-    covisdk.run();
-}
-catch (e) {
-    // SDK 실행시 발생하는 오류는 UserException 객체로 반환합니다.
-    console.log(e);
-}
+// SDK 실행
+var covisdk = new CoviSdk(opts, eventHandler);
+covisdk.run();
 ```
 
 
@@ -230,8 +244,8 @@ function getNativeItems() {
 - 인자 : 없음
 - 반환값 :
 
-| 타입   | 설명            |
-| ------ | --------------- |
+| 타입   | 설명               |
+| ------ | ------------------ |
 | Object | Native Item 요소들 |
 
 - Native Item 설명
@@ -281,13 +295,11 @@ function onClickLandingButton(callback, videoPause) {
 ## 오류 반환
 
 ```javascript
-try {
-    covisdk.run();
-}
-catch (e) {
-	// SDK 실행시 발생하는 오류는 UserException 객체로 반환합니다.
-    console.log(e);
-}
+// SDK 실행시 발생하는 오류 처리부분입니다.
+document.addEventListener('CoviSdkException', function (e) {
+    var obj = e.detail;
+    console.log(obj.code + ': "' + obj.message + '"');
+}, false);
 ```
 
 
@@ -377,4 +389,5 @@ var opts = {
 | -------- | ------------------------------------- |
 | 원인     | 현재 진행중인 컨텐츠 소재가 없을 경우 |
 | 해결방법 | 담당자에게 문의                       |
+
 
