@@ -33,10 +33,12 @@
 | title          | String | 콘텐츠 제목                                                  |
 | ad_channel     | String | 네이티브 광고 상품 지면에 포스팅 되었음을 표기하는 요소. 사용 여부 (Y, N) |
 | ad_identity    | String | logo와 name이 광고임을 표기하는 요소. 사용 여부 (Y, N)       |
+| sub_copy       | String | 콘텐츠 제목의 부제 또는 포스팅 내용외 추가 코멘트            |
 | body_copy      | String | 콘텐츠에 대한 포스팅 내용                                    |
 | thumbnail      | String | 동영상 재생 전 포스터                                        |
-| sub_copy       | String | 콘텐츠 제목의 부제 또는 포스팅 내용외 추가 코멘트            |
+| end_card       | String | 동영상 재생 완료 후 보여주는 화면                                        |
 | landing_button | String | 랜딩 요소 사용 여부 (Y, N)                                   |
+| landing_title  | String | 랜딩 요소의 제목 내용, 빈 문자열일 경우 '더 알아보기'                                  |
 
 
 
